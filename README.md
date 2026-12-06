@@ -69,7 +69,7 @@ Data	In-browser only (JavaScript variables / localStorage). No database used
 Update this table if you use a framework such as React or Bootstrap.
 
 📁 Project Structure
-restaurant-booking/
+restaurant-booking
 ├── index.html        # Home page
 ├── login.html        # Login page
 ├── booking.html      # Booking page
