@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log in – Spot-Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1f3a2e;
+    --forest-2: #274a3a;
+    --forest-3: #35594a;
+    --cream: #faf5ee;
+    --ink: #1c2b24;
+    --muted: #5a5f5a;
+    --clay: #d9805a;
+    --rust: #b0451d;
+    --line: #8a8f70;
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 7fr 9fr;
+    min-height: 100vh;
+  }
+
+  /* Left brand panel */
+  .brand {
+    background: var(--forest);
+    color: #f3ece0;
+    padding: 56px 70px 52px;
+    display: flex;
+    flex-direction: column;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 28px; font-weight: 500; color: #f7f1e6; text-decoration: none; }
+  .logo svg { width: 36px; height: 36px; }
+  .brand-body { margin-top: auto; margin-bottom: auto; padding-top: 70px; }
+  .tag { color: #e0b48a; font-size: 13px; font-weight: 600; letter-spacing: .12em; margin-bottom: 26px; }
+  h1.hero { font-family: var(--serif); font-weight: 500; font-size: clamp(38px, 4.4vw, 56px); line-height: 1.12; color: #f5eee2; }
+  .lede { margin-top: 28px; font-size: 18px; line-height: 1.6; color: #cfd6cb; max-width: 470px; }
+
+  .seats-card { margin-top: 38px; background: var(--forest-2); border-radius: 18px; padding: 26px 40px 22px; max-width: 470px; }
+  .seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px 0; justify-items: center; }
+  .seat {
+    width: 60px; height: 60px; border-radius: 50%;
+    display: grid; place-items: center;
+    font-weight: 600; font-size: 14px; color: #f3ece0;
+    border: 2px solid #d8d8cc; background: transparent;
+  }
+  .seat.taken { background: var(--forest-3); border-color: var(--forest-3); color: #aebdb2; font-weight: 500; }
+  .seat.pick { background: var(--clay); border-color: var(--clay); color: #3a1f12; }
+  .legend { display: flex; gap: 22px; margin-top: 22px; font-size: 14px; color: #b9c5bb; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+  .dot.a { border: 2px solid #d8d8cc; }
+  .dot.t { background: var(--forest-3); width: 10px; height: 10px; }
+  .dot.p { background: var(--clay); width: 10px; height: 10px; }
+
+  .perks { display: flex; gap: 48px; font-size: 15px; color: #c3ccc0; flex-wrap: wrap; }
+
+  /* Right form panel */
+  .panel { display: flex; flex-direction: column; padding: 40px 70px 40px; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; font-size: 15px; color: var(--muted); }
+  .topbar a { text-decoration: none; }
+  .back { color: var(--ink); }
+  .back:hover { text-decoration: underline; }
+  .signup { color: var(--rust); font-weight: 600; }
+  .signup:hover { text-decoration: underline; }
+  .center { flex: 1; display: grid; place-items: center; padding: 30px 0; }
+
+  .card {
+    width: 100%; max-width: 456px; background: #fff;
+    border: 1px solid #e8e2d8; border-radius: 22px;
+    padding: 44px; box-shadow: 0 10px 30px rgba(40, 50, 40, .08);
+  }
+  .card h2 { font-family: var(--serif); font-size: 38px; font-weight: 600; color: var(--forest); }
+  .card .sub { margin-top: 10px; color: var(--muted); font-size: 16px; }
+  form { margin-top: 28px; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+  label.f { display: block; font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+  .field { margin-bottom: 22px; }
+  input[type="email"], input[type="password"], input[type="text"] {
+    width: 100%; height: 52px; padding: 0 16px; font: inherit; font-size: 16px; color: var(--ink);
+    background: #fff; border: 1px solid var(--line); border-radius: 12px; outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  input::placeholder { color: #80857f; }
+  input:focus-visible { border-color: var(--forest); box-shadow: 0 0 0 3px rgba(31, 58, 46, .2); }
+  .forgot { color: var(--rust); font-size: 14px; font-weight: 500; text-decoration: none; }
+  .forgot:hover { text-decoration: underline; }
+  .pw-wrap { position: relative; }
+  .pw-wrap input { padding-right: 68px; }
+  .toggle { position: absolute; right: 8px; top: 8px; height: 36px; padding: 0 10px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; border-radius: 8px; }
+  .toggle:hover { color: var(--ink); }
+  .keep { display: flex; align-items: center; gap: 12px; font-size: 15px; margin: 4px 0 22px; cursor: pointer; }
+  .keep input { appearance: none; width: 20px; height: 20px; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; display: grid; place-items: center; cursor: pointer; margin: 0; }
+  .keep input:checked { background: var(--forest); border-color: var(--forest); }
+  .keep input:checked::after { content: ""; width: 5px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
+  .keep input:focus-visible { outline: 3px solid rgba(31, 58, 46, .3); outline-offset: 2px; }
+  .btn { width: 100%; height: 54px; border: 0; border-radius: 12px; background: var(--forest); color: #fff; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; transition: background .15s; }
+  .btn:hover { background: #274a3a; }
+  .btn:focus-visible { outline: 3px solid rgba(31, 58, 46, .35); outline-offset: 3px; }
+  .note { text-align: center; margin-top: 24px; color: var(--muted); font-size: 15px; }
+  .error { display: none; margin-bottom: 18px; padding: 10px 14px; border-radius: 10px; background: #fbeae4; color: #8a2f10; font-size: 14px; }
+  .error.show { display: block; }
+  .field.invalid input { border-color: var(--rust); }
+
+  @media (max-width: 900px) {
+    body { grid-template-columns: 1fr; }
+    .brand { padding: 32px 28px; }
+    .brand-body { padding-top: 36px; }
+    .seats-card { padding: 20px; }
+    .perks { margin-top: 28px; gap: 24px; }
+    .panel { padding: 28px 20px; }
+    .card { padding: 30px 24px; }
+  }
+  @media (max-width: 480px) {
+    .seat { width: 52px; height: 52px; }
+    .legend { gap: 14px; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<aside class="brand">
+  <a class="logo" href="index.html">
+    <svg viewBox="0 0 36 36" fill="none" stroke="#e0a577" stroke-width="2" aria-hidden="true">
+      <circle cx="18" cy="18" r="6"/>
+      <circle cx="18" cy="4.5" r="2.5"/><circle cx="18" cy="31.5" r="2.5"/>
+      <circle cx="4.5" cy="18" r="2.5"/><circle cx="31.5" cy="18" r="2.5"/>
+      <path d="M18 12V7M18 24v5M12 18H7M24 18h5"/>
+    </svg>
+    Spot-Check
+  </a>
+
+  <div class="brand-body">
+    <p class="tag">Fuzz-free reservations on your hands</p>
+    <h1 class="hero">Your table, exactly as you pictured it.</h1>
+    <p class="lede">Choose your slot and your seat before you arrive, so the weekend starts with a meal and not a wait.</p>
+
+    <div class="seats-card" role="img" aria-label="Sample seat map: W1, W4, F1, F2 and C1 available; W2 and F3 taken; W3 selected">
+      <div class="seats">
+        <div class="seat">W1</div><div class="seat taken">W2</div><div class="seat pick">W3</div><div class="seat">W4</div>
+        <div class="seat">F1</div><div class="seat">F2</div><div class="seat taken">F3</div><div class="seat">C1</div>
+      </div>
+      <div class="legend">
+        <span><i class="dot a"></i>Available</span>
+        <span><i class="dot t"></i>Taken</span>
+        <span><i class="dot p"></i>Your pick</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="perks">
+    <span>Shorter waits</span><span>Longer happiness</span><span>Peaceful experience</span>
+  </div>
+</aside>
+
+<main class="panel">
+  <nav class="topbar">
+    <a href="login.html">Log in</a>
+    <span>New here? <a class="signup" href="signup.html">Create account</a></span>
+  </nav>
+
+  <div class="center">
+    <section class="card">
+      <h2>Welcome back</h2>
+      <p class="sub" id="reservationContext">Log in to reserve your table for the weekend.</p>
+
+      <form id="login" novalidate>
+        <div class="error" id="err" role="alert"></div>
+
+        <div class="field" id="f-email">
+          <label class="f" for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="field" id="f-pw">
+          <div class="row">
+            <label class="f" for="password">Password</label>
+            <a class="forgot" href="forgot-password.html">Forgot password?</a>
+          </div>
+          <div class="pw-wrap">
+            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="toggle" id="toggle" aria-label="Show password">Show</button>
+          </div>
+        </div>
+
+        <label class="keep"><input type="checkbox" name="remember"> Keep me signed in</label>
+
+        <button class="btn" type="submit">Log in</button>
+        <p class="note" id="loginNote" aria-live="polite">
+          This demo validates the form only; sign-in and booking are not connected yet.
+        </p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script>
+  const form = document.getElementById('login');
+  const err = document.getElementById('err');
+  const pw = document.getElementById('password');
+  const toggle = document.getElementById('toggle');
+  const loginNote = document.getElementById('loginNote');
+  const params = new URLSearchParams(window.location.search);
+  const restaurantName = params.get('restaurantName');
+  const seatingLabel = params.get('seatingLabel');
+  const selectedDishes = params.getAll('dish');
+  const reservationContext = document.getElementById('reservationContext');
+
+  if (restaurantName || seatingLabel || selectedDishes.length > 0) {
+    const reservationDetails = [
+      restaurantName && `at ${restaurantName}`,
+      seatingLabel && `in the ${seatingLabel} section`,
+      selectedDishes.length > 0 && `with ${selectedDishes.join(', ')}`
+    ].filter(Boolean).join(' ');
+    reservationContext.textContent = `Log in to reserve your table ${reservationDetails}.`;
+  }
+
+  toggle.addEventListener('click', () => {
+    const show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    toggle.textContent = show ? 'Hide' : 'Show';
+    toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = form.email.value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const pwOk = pw.value.length > 0;
+    document.getElementById('f-email').classList.toggle('invalid', !emailOk);
+    document.getElementById('f-pw').classList.toggle('invalid', !pwOk);
+
+    if (!emailOk || !pwOk) {
+      err.textContent = !emailOk ? 'Enter a valid email address.' : 'Enter your password.';
+      err.classList.add('show');
+      (!emailOk ? form.email : pw).focus();
+      return;
+    }
+    err.classList.remove('show');
+    loginNote.textContent = 'Your details passed the demo validation. Sign-in and booking are not connected yet.';
+  });
+</script>
+</body>
+</html>
