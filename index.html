@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spot Check</title>
+  <meta
+    name="description"
+    content="Explore all restaurants in Perundurai — introductions, photos, highlights, live menu availability, seating types (window, family, outdoor, couple), and total seats."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Spot Check Home">
+        <span class="brand-mark" aria-hidden="true">SC</span>
+        <span class="brand-text">
+          <strong>Spot Check</strong>
+          <small>Perundurai Culinary &amp; Table Guide</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Home page sections">
+        <a href="#directory">All Restaurants</a>
+        <a href="#showcase">Intro &amp; Photos</a>
+        <a href="#menu-card">Menu Card</a>
+        <a href="#seating-overview">Seating &amp; Seats</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="headerLoginBtn" class="btn btn-primary btn-sm">
+          Login to Reserve
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Perundurai, Erode District &bull; NH 544 &amp; Town</span>
+          <h1>Discover Every Restaurant in Perundurai, From Highway Feasts to Heritage Messes.</h1>
+          <p class="hero-lead">
+            Browse authentic restaurant introductions, photo galleries, culinary highlights, live menu
+            cards with dish availability alerts, and full seating overviews before you sign in to reserve your table.
+          </p>
+
+          <div class="hero-metrics" id="heroMetrics">
+            <div class="metric-pill">
+              <strong id="totalRestaurantsCount">18</strong>
+              <span>Perundurai Restaurants</span>
+            </div>
+            <div class="metric-pill">
+              <strong id="totalTownSeatsCount">1,984</strong>
+              <span>Combined Dining Seats</span>
+            </div>
+            <div class="metric-pill">
+              <strong>4+ Zones</strong>
+              <span>Window, Family, Outdoor &amp; Couple</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#directory" class="btn btn-primary" id="heroExploreBtn">Explore All Restaurants</a>
+            <a href="#seating-overview" class="btn btn-outline">Jump to Seating Overview</a>
+          </div>
+        </div>
+
+        <aside class="hero-featured-card" aria-label="Currently selected restaurant summary">
+          <div class="featured-card-media">
+            <img id="heroFeaturedImg" src="assets/images/kongu-feast.jpg" alt="Featured restaurant cuisine" />
+            <span class="featured-badge" id="heroFeaturedCategory">Kongu Non-Veg</span>
+          </div>
+          <div class="featured-card-body">
+            <div class="featured-top-row">
+              <span class="area-tag" id="heroFeaturedArea">NH 544 Highway</span>
+              <span class="rating-pill" id="heroFeaturedRating">&#9733; 4.6</span>
+            </div>
+            <h2 id="heroFeaturedName">Hotel Junior Kuppanna</h2>
+            <p id="heroFeaturedTagline">Iconic Kongu &amp; Chettinad Heritage Kitchen on NH 544</p>
+            <div class="featured-stats-row">
+              <span><strong id="heroFeaturedSeats">160</strong> Total Seats</span>
+              <span><strong id="heroFeaturedZones">4</strong> Seating Types</span>
+              <span id="heroFeaturedPrice">₹650 for two</span>
+            </div>
+            <a href="#showcase" class="btn btn-secondary btn-full">Inspect Selected Restaurant &darr;</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- All Perundurai Restaurants Directory -->
+    <section id="directory" class="section directory-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Complete Local Directory</span>
+            <h2>All Restaurants in Perundurai</h2>
+            <p>
+              Choose any restaurant across NH 544, Seenapuram, Solipalayam, KEC Road, Vijayamangalam Toll,
+              and Perundurai Town to view its full introduction, photos, menu card, and seating capacity.
+            </p>
+          </div>
+          <div class="directory-search-wrap">
+            <label for="restaurantSearch" class="sr-only">Search Perundurai restaurants, areas, or dishes</label>
+            <input
+              type="search"
+              id="restaurantSearch"
+              class="search-input"
+              placeholder="Search restaurant, area (NH 544, KEC), or dish..."
+            />
+          </div>
+        </div>
+
+        <div class="filter-bar" id="categoryFilters" role="tablist" aria-label="Filter restaurants by category">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="directory-count-bar">
+          <span id="directoryResultCount">Showing all restaurants in Perundurai</span>
+          <span class="hint-text">Click any restaurant card to load its complete showcase below</span>
+        </div>
+
+        <div class="restaurant-grid" id="restaurantGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Restaurant Full Showcase: Intro, Photos, Highlights -->
+    <section id="showcase" class="section showcase-section">
+      <div class="container">
+        <div class="showcase-banner">
+          <div class="showcase-intro">
+            <div class="showcase-badges">
+              <span class="badge badge-category" id="activeCategoryBadge">Kongu Non-Veg</span>
+              <span class="badge badge-diet" id="activeDietBadge">Non-Veg &amp; Veg</span>
+              <span class="badge badge-seats" id="activeTotalSeatsBadge">160 Total Seats</span>
+            </div>
+            <h2 id="activeRestaurantName">Hotel Junior Kuppanna</h2>
+            <p class="showcase-tagline" id="activeRestaurantTagline"></p>
+            <p class="showcase-description" id="activeRestaurantIntro"></p>
+
+            <div class="meta-details-grid">
+              <div class="meta-box">
+                <span class="meta-label">Location in Perundurai</span>
+                <strong id="activeAddress"></strong>
+              </div>
+              <div class="meta-box">
+                <span class="meta-label">Opening Hours</span>
+                <strong id="activeTimings"></strong>
+              </div>
+              <div class="meta-box">
+                <span class="meta-label">Rating &amp; Reviews</span>
+                <strong id="activeRatingText"></strong>
+              </div>
+              <div class="meta-box">
+                <span class="meta-label">Average Cost</span>
+                <strong id="activePriceForTwo"></strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Restaurant Photos Gallery -->
+          <div class="showcase-gallery" aria-label="Restaurant photo gallery">
+            <div class="gallery-main">
+              <img id="galleryMainImg" src="" alt="" />
+              <button type="button" id="openLightboxBtn" class="gallery-expand-btn" aria-label="Expand photo">
+                View Full Photo
+              </button>
+              <div class="gallery-caption" id="galleryCaption"></div>
+            </div>
+            <div class="gallery-thumbs" id="galleryThumbs">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Restaurant Highlights -->
+        <div class="highlights-panel">
+          <div class="highlights-heading">
+            <span class="section-kicker">Why Diners Love It</span>
+            <h3>Restaurant Highlights</h3>
+          </div>
+          <ul class="highlights-grid" id="highlightsList">
+            <!-- Populated by app.js -->
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Menu Card Section -->
+    <section id="menu-card" class="section menu-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Interactive Menu Card</span>
+            <h2 id="menuHeading">Menu Card — Hotel Junior Kuppanna</h2>
+            <p>
+              Select dishes to build your dining shortlist. Dishes marked <strong>Not Available</strong>
+              will alert you immediately when chosen and suggest an available alternative.
+            </p>
+          </div>
+          <div class="menu-controls">
+            <label class="veg-toggle">
+              <input type="checkbox" id="vegOnlyToggle" />
+              <span>Veg Only</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Prominent Unavailable Dish Alert Banner (appears when user chooses an unavailable item) -->
+        <div
+          id="unavailableBanner"
+          class="unavailable-alert hidden"
+          role="alert"
+          aria-live="assertive"
+        >
+          <div class="alert-icon" aria-hidden="true">!</div>
+          <div class="alert-body">
+            <strong id="unavailableTitle">Dish Not Available</strong>
+            <p id="unavailableMessage"></p>
+          </div>
+          <div class="alert-actions">
+            <button type="button" id="suggestAltBtn" class="btn btn-sm btn-outline-dark hidden">
+              Select Alternative
+            </button>
+            <button type="button" id="dismissAlertBtn" class="btn-icon-close" aria-label="Dismiss alert">
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <!-- Menu Category Tabs -->
+        <div class="menu-tabs" id="menuCategoryTabs" role="tablist" aria-label="Menu categories">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Menu Items Grid -->
+        <div class="menu-grid" id="menuGrid">
+          <!-- Populated by app.js -->
+        </div>
+
+        <!-- Selected Available Dishes Tray -->
+        <div class="selected-dishes-bar" id="selectedDishesBar">
+          <div class="selected-dishes-info">
+            <strong id="selectedDishesCount">0 dishes shortlisted</strong>
+            <span id="selectedDishesNames">Tap any available dish above to shortlist it for your visit.</span>
+          </div>
+          <a href="#seating-overview" class="btn btn-primary btn-sm">Choose Seating Type &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overview of Seating Types & Total Seats -->
+    <section id="seating-overview" class="section seating-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Seating &amp; Capacity</span>
+            <h2 id="seatingHeading">Seating Types &amp; Total Seats</h2>
+            <p>
+              Review the total seating capacity and zone breakdown for this restaurant.
+              <strong>Selecting any seating type navigates directly to Login</strong> to complete your table reservation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Total Seats Summary Card -->
+        <div class="total-seats-card">
+          <div class="total-seats-primary">
+            <span class="seats-label">Total Seats of the Restaurant</span>
+            <div class="seats-number-row">
+              <strong id="totalSeatsNumber">160</strong>
+              <span>Seats</span>
+            </div>
+            <p id="totalSeatsSubtext">Distributed across 4 distinct seating environments</p>
+          </div>
+
+          <div class="capacity-breakdown">
+            <div class="capacity-bar" id="capacityBar" aria-label="Seat capacity distribution by zone">
+              <!-- Populated by app.js -->
+            </div>
+            <div class="capacity-legend" id="capacityLegend">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Seating Type Cards (Window, Family, Outdoor, Couple, etc.) -->
+        <div class="seating-grid" id="seatingGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Spot Check</strong>
+        <p>Home Page Prototype &bull; Covering all major restaurants across Perundurai &amp; NH 544.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#directory">Perundurai Directory</a>
+        <a href="#menu-card">Menu Card</a>
+        <a href="#seating-overview">Seating Overview</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Photo Lightbox Modal -->
+  <div id="photoLightbox" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+    <div class="modal-card lightbox-card">
+      <button type="button" id="closeLightboxBtn" class="modal-close" aria-label="Close photo">&times;</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Login Navigation Handoff Modal (shown when a seating type is selected -> navigates to Login route) -->
+  <div id="loginHandoffModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="loginHandoffTitle">
+    <div class="modal-card login-handoff-card">
+      <button type="button" id="closeLoginHandoffBtn" class="modal-close" aria-label="Back to Home Page">&times;</button>
+      <span class="section-kicker">Navigating to Login</span>
+      <h3 id="loginHandoffTitle">Continuing to Member Login</h3>
+      <p class="handoff-note">
+        You selected a seating zone on the Home Page. In the full application, this transitions directly to
+        <code id="loginTargetUrl">/login</code> with your table preference pre-filled.
+      </p>
+
+      <div class="handoff-summary" id="handoffSummary">
+        <!-- Populated by app.js -->
+      </div>
+
+      <div class="handoff-actions">
+        <button type="button" id="backToHomeBtn" class="btn btn-primary">
+          &larr; Back to Home Page
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
