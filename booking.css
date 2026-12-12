@@ -1,0 +1,63 @@
+.booking-page { min-height: 100vh; }
+.booking-nav { display:flex; gap:24px; align-items:center; }
+.booking-nav a { color:var(--primary); text-decoration:none; font-weight:700; }
+.booking-main { padding:42px 0 72px; }
+.booking-heading { margin-bottom:28px; }
+.booking-heading h1 { margin:8px 0; color:var(--primary); font-family:var(--font-display); font-size:clamp(2.2rem,5vw,3.5rem); line-height:1.1; }
+.booking-heading p,.booking-card-heading p { color:var(--ink-muted); margin:0; }
+.booking-layout { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:24px; align-items:start; }
+.booking-form-column { display:grid; gap:20px; }
+.booking-card,.booking-summary-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:25px; box-shadow:var(--shadow-sm); }
+.booking-card-heading { display:flex; align-items:flex-start; gap:14px; margin-bottom:22px; }
+.booking-card-heading h2,.booking-summary-card h2 { margin:0 0 5px; color:var(--primary); font-family:var(--font-display); font-size:1.45rem; }
+.step-number { flex:0 0 34px; width:34px; height:34px; display:grid; place-items:center; border-radius:50%; background:var(--primary); color:white; font-weight:700; }
+.form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.booking-field { display:grid; gap:8px; color:var(--ink); font-size:.9rem; font-weight:700; }
+.full-field { grid-column:1/-1; }
+.booking-field input,.booking-field select { width:100%; min-height:48px; border:1px solid var(--border); border-radius:11px; padding:10px 12px; background:#fff; color:var(--ink); font:inherit; font-weight:500; }
+.booking-field input:focus,.booking-field select:focus { outline:3px solid rgba(27,67,50,.14); border-color:var(--primary); }
+.seating-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.seating-option { display:flex; gap:10px; align-items:flex-start; padding:15px; border:1px solid var(--border); border-radius:13px; cursor:pointer; }
+.seating-option:has(input:checked) { border-color:var(--primary); background:#f0f6f1; box-shadow:inset 0 0 0 1px var(--primary); }
+.seating-option input { margin-top:4px; accent-color:var(--primary); }
+.seating-option strong,.food-item strong { display:block; color:var(--ink); }
+.seating-option small,.food-item small,.payment-option small { display:block; color:var(--ink-muted); margin-top:3px; line-height:1.45; }
+.seating-option .seat-count { display:block; color:var(--primary); font-size:.8rem; font-weight:700; margin-top:7px; }
+.availability-note { margin-top:14px; padding:12px 14px; border-radius:11px; background:var(--surface-alt); color:var(--ink-muted); font-size:.9rem; }
+.food-menu { display:grid; gap:10px; }
+.food-item { display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; padding:13px 0; border-bottom:1px solid var(--border); }
+.food-item:last-child { border-bottom:0; }
+.food-item .food-price { color:var(--primary); font-weight:700; white-space:nowrap; }
+.food-item label { display:flex; align-items:center; gap:9px; }
+.food-item input { accent-color:var(--primary); width:17px; height:17px; }
+.food-item.unavailable { opacity:.52; }
+.unavailable-tag { color:var(--danger); font-size:.76rem; font-weight:700; }
+.payment-options { display:grid; gap:10px; }
+.payment-option { display:flex; align-items:flex-start; gap:12px; border:1px solid var(--border); border-radius:12px; padding:14px; cursor:pointer; }
+.payment-option input { margin-top:4px; accent-color:var(--primary); }
+.demo-disclaimer { margin:14px 0 0; color:var(--ink-muted); font-size:.82rem; }
+.booking-summary-card { position:sticky; top:92px; }
+.summary-details { display:grid; gap:11px; margin:18px 0; }
+.summary-line { display:flex; justify-content:space-between; gap:14px; color:var(--ink-muted); font-size:.9rem; }
+.summary-line strong { color:var(--ink); text-align:right; }
+.order-summary { border-top:1px solid var(--border); padding-top:14px; display:grid; gap:9px; }
+.summary-total { border-top:1px solid var(--border); margin-top:16px; padding-top:16px; display:flex; justify-content:space-between; gap:12px; font-weight:700; }
+.summary-total strong { color:var(--primary); font-size:1.35rem; }
+.confirm-booking-btn { margin-top:20px; min-height:50px; }
+.summary-footnote { text-align:center; color:var(--ink-muted); font-size:.8rem; margin:12px 0 0; }
+.booking-message { display:none; margin:0 0 18px; padding:13px 16px; border-radius:12px; background:var(--danger-bg); color:var(--danger); }
+.booking-message.show { display:block; }
+.booking-message.success { background:var(--success-bg); color:var(--success); }
+.confirmation-panel { margin-top:24px; border-color:#b7d7bf; background:#f3faf4; }
+.confirmation-panel h2 { margin-top:0; color:var(--success); font-family:var(--font-display); }
+.booking-id { display:inline-block; padding:9px 14px; margin:8px 0; border:1px dashed var(--success); border-radius:9px; font-weight:800; letter-spacing:.06em; }
+.saved-bookings { display:grid; gap:12px; }
+.saved-booking { display:flex; justify-content:space-between; gap:16px; align-items:center; padding:15px; border:1px solid var(--border); border-radius:13px; }
+.saved-booking p { margin:4px 0; color:var(--ink-muted); font-size:.88rem; }
+.saved-booking-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.saved-booking-actions button { border:1px solid var(--border); background:white; border-radius:9px; padding:8px 11px; color:var(--primary); font:inherit; font-weight:700; cursor:pointer; }
+.saved-booking-actions button.cancel-booking { color:var(--danger); }
+.empty-bookings { color:var(--ink-muted); margin:0; }
+.booking-footer { text-align:center; color:var(--ink-muted); padding:25px 12px; font-size:.85rem; }
+@media(max-width:900px) { .booking-layout { grid-template-columns:1fr; } .booking-summary-card { position:static; } }
+@media(max-width:560px) { .booking-main { padding-top:28px; } .booking-card,.booking-summary-card { padding:19px; } .form-grid,.seating-options { grid-template-columns:1fr; } .saved-booking { align-items:flex-start; flex-direction:column; } .booking-nav { gap:14px; font-size:.9rem; } }

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserve a Table - Spot Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="booking.css">
+</head>
+<body class="booking-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Spot Check Home">
+        <span class="brand-mark" aria-hidden="true">SC</span>
+        <span class="brand-text">
+          <strong>Spot Check</strong>
+          <small>Perundurai Table Reservations</small>
+        </span>
+      </a>
+      <nav class="booking-nav" aria-label="Booking navigation">
+        <a href="index.html">Restaurants</a>
+        <a href="index.html#showcase">Seating</a>
+      </nav>
+      <a href="login.html" class="btn btn-outline btn-sm">Account</a>
+    </div>
+  </header>
+
+  <main class="container booking-main">
+    <div class="booking-heading">
+      <span class="section-kicker">Table reservation</span>
+      <h1>Plan your meal</h1>
+      <p id="bookingRestaurantTagline">Choose the details for your upcoming visit.</p>
+    </div>
+
+    <div id="bookingMessage" class="booking-message" role="alert" aria-live="polite"></div>
+
+    <div class="booking-layout">
+      <form id="bookingForm" class="booking-form-column" novalidate>
+        <section class="booking-card">
+          <div class="booking-card-heading">
+            <span class="step-number">1</span>
+            <div>
+              <h2>Visit details</h2>
+              <p>Choose when you would like to dine.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <label class="booking-field">
+              Date
+              <input type="date" id="bookingDate" required>
+            </label>
+            <label class="booking-field">
+              Time
+              <select id="bookingTime" required>
+                <option value="">Select a time</option>
+                <option>12:00 PM</option>
+                <option>12:30 PM</option>
+                <option>1:00 PM</option>
+                <option>1:30 PM</option>
+                <option>6:30 PM</option>
+                <option>7:00 PM</option>
+                <option>7:30 PM</option>
+                <option>8:00 PM</option>
+                <option>8:30 PM</option>
+                <option>9:00 PM</option>
+              </select>
+            </label>
+            <label class="booking-field full-field">
+              Number of guests
+              <input type="number" id="guestCount" min="1" max="16" value="2" required>
+            </label>
+          </div>
+        </section>
+
+        <section class="booking-card">
+          <div class="booking-card-heading">
+            <span class="step-number">2</span>
+            <div>
+              <h2>Preferred seating</h2>
+              <p>Select the area that suits your visit.</p>
+            </div>
+          </div>
+          <div id="seatingOptions" class="seating-options"></div>
+          <p id="availabilityNote" class="availability-note">Select a seating area to check availability.</p>
+        </section>
+
+        <section class="booking-card">
+          <div class="booking-card-heading">
+            <span class="step-number">3</span>
+            <div>
+              <h2>Add food</h2>
+              <p>Pre-select dishes or reserve the table only.</p>
+            </div>
+          </div>
+          <div id="foodMenu" class="food-menu"></div>
+        </section>
+
+        <section class="booking-card">
+          <div class="booking-card-heading">
+            <span class="step-number">4</span>
+            <div>
+              <h2>Payment</h2>
+              <p>Choose how you would like to pay.</p>
+            </div>
+          </div>
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="pay-at-restaurant" checked>
+              <span><strong>Pay at restaurant</strong><small>No advance payment required</small></span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="upi">
+              <span><strong>UPI payment</strong><small>Demo payment; no real transaction will occur</small></span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="card">
+              <span><strong>Card payment</strong><small>Demo payment; no card details are collected</small></span>
+            </label>
+          </div>
+          <p class="demo-disclaimer">This is a demo reservation. No real payment or financial information is processed.</p>
+        </section>
+      </form>
+
+      <aside class="booking-summary-card" aria-label="Booking summary">
+        <h2>Your reservation</h2>
+        <div class="summary-details">
+          <div class="summary-line"><span>Restaurant</span><strong id="summaryRestaurant">Hotel Junior Kuppanna</strong></div>
+          <div class="summary-line"><span>Date</span><strong id="summaryDate">Not selected</strong></div>
+          <div class="summary-line"><span>Time</span><strong id="summaryTime">Not selected</strong></div>
+          <div class="summary-line"><span>Guests</span><strong id="summaryGuests">2</strong></div>
+          <div class="summary-line"><span>Seating</span><strong id="summarySeating">Not selected</strong></div>
+        </div>
+        <div id="orderSummary" class="order-summary">
+          <p class="empty-bookings">No dishes selected.</p>
+        </div>
+        <div class="summary-total">
+          <span>Estimated total</span>
+          <strong id="summaryTotal">₹0</strong>
+        </div>
+        <button type="submit" form="bookingForm" class="btn btn-primary btn-full confirm-booking-btn">Confirm booking</button>
+        <p class="summary-footnote">A confirmation ID will be saved on this device.</p>
+      </aside>
+    </div>
+
+    <section id="confirmationPanel" class="booking-card confirmation-panel hidden" aria-live="polite">
+      <h2>Booking confirmed</h2>
+      <p>Your table request has been saved.</p>
+      <span id="confirmationId" class="booking-id"></span>
+      <div id="confirmationDetails" class="summary-details"></div>
+      <button id="newBookingBtn" type="button" class="btn btn-outline">Make another booking</button>
+    </section>
+
+    <section class="booking-card" style="margin-top:24px;">
+      <div class="booking-card-heading">
+        <span class="step-number">✓</span>
+        <div>
+          <h2>Saved bookings</h2>
+          <p>Reservations stored in this browser.</p>
+        </div>
+      </div>
+      <div id="savedBookings" class="saved-bookings"></div>
+    </section>
+  </main>
+
+  <footer class="booking-footer">Spot Check - Perundurai restaurant reservations</footer>
+
+  <script src="data.js"></script>
+  <script src="booking.js"></script>
+</body>
+</html>
