@@ -1,4 +1,5 @@
 const bookingForm = document.getElementById('bookingForm');
+const customerName = document.getElementById('customerName');
 const bookingDate = document.getElementById('bookingDate');
 const bookingTime = document.getElementById('bookingTime');
 const guestCount = document.getElementById('guestCount');
@@ -176,8 +177,10 @@ function renderSavedBookings() {
     return;
   }
 
-  container.innerHTML = bookings.map((booking) =>
-    `<article class="saved-booking">
+  container.innerHTML = bookings.map((booking) => {
+    const status = String(booking.status || 'confirmed').toLowerCase();
+    const canCancel = status === 'confirmed';
+    return `<article class="saved-booking">
       <div>
         <strong>${escapeHtml(booking.restaurantName)}</strong>
         <p>${escapeHtml(formatDate(booking.date))} · ${escapeHtml(booking.time)} · ${booking.guests} guests</p>
@@ -185,10 +188,10 @@ function renderSavedBookings() {
       </div>
       <div class="saved-booking-actions">
         <button type="button" data-view="${escapeHtml(booking.id)}">View</button>
-        <button type="button" class="cancel-booking" data-cancel="${escapeHtml(booking.id)}">Cancel</button>
+        ${canCancel ? `<button type="button" class="cancel-booking" data-cancel="${escapeHtml(booking.id)}">Cancel</button>` : ''}
       </div>
-    </article>`
-  ).join('');
+    </article>`;
+  }).join('');
 }
 
 function showConfirmation(booking) {
@@ -224,6 +227,12 @@ bookingForm.addEventListener('submit', (event) => {
     return;
   }
 
+  if (!customerName.value.trim()) {
+    showMessage('Please enter your name.');
+    customerName.focus();
+    return;
+  }
+
   const guests = Number(guestCount.value);
   if (!Number.isInteger(guests) || guests < 1 || guests > 16) {
     showMessage('Please enter a guest count between 1 and 16.');
@@ -242,6 +251,7 @@ bookingForm.addEventListener('submit', (event) => {
   const payment = bookingForm.querySelector('input[name="payment"]:checked')?.value || 'pay-at-restaurant';
   const booking = {
     id: `SC-${Date.now().toString(36).toUpperCase().slice(-7)}`,
+    customerName: customerName.value.trim(),
     restaurantName: restaurant.name,
     date: bookingDate.value,
     time: bookingTime.value,
@@ -250,6 +260,7 @@ bookingForm.addEventListener('submit', (event) => {
     dishes: dishes.map((dish) => ({ id: dish.id, name: dish.name, price: dish.price })),
     total: dishes.reduce((sum, dish) => sum + dish.price, 0),
     payment,
+    status: 'confirmed',
     createdAt: new Date().toISOString()
   };
 
@@ -273,8 +284,10 @@ document.getElementById('savedBookings').addEventListener('click', (event) => {
 
   if (cancelButton) {
     const id = cancelButton.dataset.cancel;
-    const remaining = getSavedBookings().filter((item) => item.id !== id);
-    saveBookings(remaining);
+    const bookings = getSavedBookings().map((item) =>
+      item.id === id ? { ...item, status: 'cancelled', cancelledAt: new Date().toISOString() } : item
+    );
+    saveBookings(bookings);
     renderSavedBookings();
     showMessage('The saved booking was cancelled.');
   }

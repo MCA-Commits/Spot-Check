@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage upcoming Spot Check restaurant reservations and reminders.">
+  <title>Reservation Reminders - Spot Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/reminder.css">
+</head>
+<body>
+  <header class="reminder-header">
+    <div class="reminder-container header-inner">
+      <a class="brand" href="index.html" aria-label="Spot Check home">
+        <span class="brand-mark" aria-hidden="true">SC</span>
+        <span class="brand-text"><strong>Spot Check</strong><small>Perundurai Table Reservations</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Restaurants</a>
+        <a href="booking.html">Book a table</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="reminder-container reminder-main">
+    <section class="dashboard-intro">
+      <div>
+        <p class="eyebrow">Your dining plans</p>
+        <h1>Reservation reminders</h1>
+        <p class="intro-copy">Your upcoming tables, all in one place. We’ll remind you 30 minutes before each confirmed booking while this page is open.</p>
+      </div>
+      <button id="notificationButton" class="button button-dark" type="button">Enable notifications</button>
+    </section>
+
+    <p id="notificationStatus" class="notification-status" role="status" aria-live="polite"></p>
+    <div id="storageError" class="storage-error" role="alert" hidden></div>
+    <section id="reminderAlert" class="reminder-alert" role="status" aria-live="polite" hidden>
+      <div>
+        <strong id="reminderAlertTitle">Your reservation is coming up</strong>
+        <p id="reminderAlertMessage"></p>
+      </div>
+      <button id="dismissAlert" type="button" aria-label="Dismiss reminder">×</button>
+    </section>
+
+    <section class="countdown-panel" aria-labelledby="countdownTitle">
+      <div class="countdown-copy">
+        <p class="eyebrow">Next reservation</p>
+        <h2 id="countdownTitle">A good meal is on the calendar</h2>
+        <p id="countdownDetails">No upcoming reservations yet.</p>
+      </div>
+      <div id="countdown" class="countdown" aria-live="off">
+        <div><strong id="countDays">--</strong><span>Days</span></div>
+        <div><strong id="countHours">--</strong><span>Hours</span></div>
+        <div><strong id="countMinutes">--</strong><span>Minutes</span></div>
+        <div><strong id="countSeconds">--</strong><span>Seconds</span></div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-labelledby="upcomingTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">Confirmed and on the horizon</p><h2 id="upcomingTitle">Upcoming reservations</h2></div>
+        <a class="text-link" href="booking.html">Make a booking <span aria-hidden="true">→</span></a>
+      </div>
+      <div id="upcomingBookings" class="booking-grid"></div>
+    </section>
+
+    <section class="section-block" aria-labelledby="bookingHistoryTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">Your reservation statuses</p><h2 id="bookingHistoryTitle">Past and cancelled bookings</h2></div>
+      </div>
+      <div id="bookingHistory" class="history-list"></div>
+    </section>
+
+    <section class="section-block" aria-labelledby="reminderHistoryTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">Notifications sent on this device</p><h2 id="reminderHistoryTitle">Reminder history</h2></div>
+      </div>
+      <div id="reminderHistory" class="history-list"></div>
+    </section>
+
+    <p class="privacy-note">Reservations and reminder history stay in this browser. Reminders can only fire while this page is open; browser notification permission is optional, and in-page alerts remain available.</p>
+  </main>
+
+  <footer class="reminder-footer">Spot Check · Enjoy your meal.</footer>
+  <script src="js/reminder.js"></script>
+</body>
+</html>

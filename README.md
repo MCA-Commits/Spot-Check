@@ -52,13 +52,12 @@ Shows which slots/seats are available or already taken
 Pays for their food item they chose.
 Confirms the booking and displays a booking ID
 
-4. Remainder Module
+4. Reminder Module
 Helps users remember their reservation.
-Shows the upcoming booking details (date, time, seat, guests)
-Displays a remainder alert/notification before the booking time
+Shows upcoming booking details (date, time, seating, guests) and displays a reminder before the booking time.
 
 🔄 Workflow
-Home Page → Login → Booking Page → Booking Confirmed → Remainder → Enjoy your meal 🎉
+Home Page → Login → Booking Page → Booking Confirmed → Reminder → Enjoy your meal 🎉
 🛠️ Tech Stack
 Layer	Technology
 Structure	HTML5
@@ -100,6 +99,7 @@ Log in with your credentials.
 On the Booking page, choose date, time, guests and preferred seating.
 Confirm the booking and note your booking ID.
 Check the Reminder page for your upcoming reservation.
+Browser reminders use the `spotCheckBookings` LocalStorage data and require the Reminder page to remain open.
 
 ⚠️ Limitations
 Since there is no database, booking data is stored only in the browser (or lost on refresh if kept in memory), so it is not shared between users or devices.
