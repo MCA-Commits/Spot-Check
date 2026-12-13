@@ -23,6 +23,7 @@
       <nav class="booking-nav" aria-label="Booking navigation">
         <a href="index.html">Restaurants</a>
         <a href="index.html#showcase">Seating</a>
+        <a href="reminder.html">Reminders</a>
       </nav>
       <a href="login.html" class="btn btn-outline btn-sm">Account</a>
     </div>
@@ -48,6 +49,10 @@
             </div>
           </div>
           <div class="form-grid">
+            <label class="booking-field full-field">
+              Your name
+              <input type="text" id="customerName" maxlength="100" autocomplete="name" required>
+            </label>
             <label class="booking-field">
               Date
               <input type="date" id="bookingDate" required>
