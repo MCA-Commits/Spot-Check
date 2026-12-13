@@ -3,7 +3,7 @@
 // interactive menu card (with explicit Not Available notifications),
 // seating overview + total seats, and navigation to Login when selected.
 
-const LOGIN_ROUTE = '/login';
+const LOGIN_ROUTE = 'login.html';
 
 const ZONE_COLORS = {
   window: '#74c69d',
